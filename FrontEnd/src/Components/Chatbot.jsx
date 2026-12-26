@@ -15,9 +15,8 @@ const Chatbot = () => {
     setInput("");
 
     try {
-        const url1="https://generativelanguage.googleapis.com/v1beta2/models/text-bison-001:generateText?key=AIzaSyCO7vraGAScJBk_Xs8WSZoVcn4y-Yn-lGg"
       const url =
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=AIzaSyCO7vraGAScJBk_Xs8WSZoVcn4y-Yn-lGg";
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${import.meta.env.VITE_GEMINI_API_KEY}`;
 
       const response = await fetch(url, {
         method: "POST",

@@ -1,86 +1,62 @@
-# DorsetBnb
+# DorsetStay
 
-DorsetBnb is a platform where users can browse and book accommodations listed by local hosts. The platform offers secure payment processing through Stripe and features an intelligent AI chatbot to assist users in finding the perfect place to stay.
+A web app for finding and booking places to stay. Guests browse and book listings, hosts publish and manage them, and a chatbot answers questions. Built as a college project.
 
-## Features
+## What it does
 
-- **Accommodation Booking System:** Users can view and book available stays posted by hosts.
-- **Host Listings:** Hosts can register and manage their accommodation listings.
-- **Stripe Payment Integration:** Secure payment processing for bookings via Stripe.
-- **User Authentication:** Sign-up and login functionality for both guests and hosts.
-- **AI Chatbot Assistance:** A smart, built-in chatbot helps users get personalized accommodation recommendations.
+- **Guests** sign up, browse listings, open the details of a property and book it.
+- **Hosts** create listings, pick the location on a map and review booking requests.
+- **Payments** use Stripe payment intents in test mode.
+- **Chatbot** sends questions to the Gemini API.
 
-## Tech Stack
+## Tech stack
 
-- **Backend:** Django (Python)
-- **Frontend:** React, CSS
-- **Payment Processing:** Stripe  
-- **Database:** SQLite 
-- **AI Chatbot:** Integrated via a custom recommendation system (Gemini API)
+| Part | Tools |
+| --- | --- |
+| Backend | Python, Django, Django REST Framework, SQLite |
+| Frontend | React, Vite, Redux Toolkit, React Router, Leaflet |
+| Services | Stripe, Gemini API |
 
-## Installation
+## Project structure
 
-### Backend (Django)
+```
+Backend/
+  app1/        models, serializers and API views
+  backend1/    Django settings and URLs
+FrontEnd/
+  src/Pages/         listing, booking and profile pages
+  src/Components/    sign-up, login, map and chatbot
+  src/components1/   Stripe payment pages
+```
 
-1. Ensure you have Python installed. Download it from [python.org](https://www.python.org/downloads/).
-2. Clone the repository:
-   ```bash
-   git clone https://github.com/Renandorset/dorsetstay.git
-   ```
-3. Navigate to the backend directory:
-   ```bash
-   cd Backend
-   ```
-4. Create a virtual environment:
-   ```bash
-   python -m venv venv
-   ```
-5. Activate the virtual environment:
-   - On macOS/Linux:
-     ```bash
-     source venv/bin/activate
-     ```
-   - On Windows:
-     ```bash
-     .\venv\Scripts\activate
-     ```
-6. Install the required dependencies:
-   ```bash
-   pip install django 
-   pip install djangorestframework 
-   pip install django-cors-headers
-   pip install stripe
-   ```
-7. Start the Django development server:
-   ```bash
-   python manage.py runserver
-   ```
-   The backend should now be running at localhost.
+## Run it locally
 
-### Frontend (React)
+You need Python 3.10 or newer and Node.js.
 
-1. Ensure you have Node.js and npm installed on your system. You can download Node.js from [here](https://nodejs.org/).
-2. Navigate to the frontend directory:
-   ```bash
-   cd FrontEnd
-   ```
-3. Install the required dependencies:
-   ```bash
-   npm install
-   ```
-4. Start the React development server:
-   ```bash
-   npm run dev
-   ```
-   The frontend should now be running at localhost.
+**Backend**
 
-## Usage
+```bash
+cd Backend
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
 
-- Students can sign up, explore listings, get AI-based suggestions, and book accommodations.
-- Hosts can register and post their properties.
-- Payments are handled securely through Stripe.
-- The integrated chatbot provides tailored suggestions based on preferences.
+To test payments, set `STRIPE_SECRET_KEY` to your own Stripe test key before starting the server.
 
-## Contact Us
+**Frontend**, in a second terminal
 
-For any questions or issues, feel free to reach out — we're happy to help!
+```bash
+cd FrontEnd
+npm install
+cp .env.example .env            # add your own Stripe and Gemini keys
+npm run dev
+```
+
+Open http://localhost:5173. The app expects the backend at http://127.0.0.1:8000.
+
+## Limits
+
+This is a learning project and is not ready for production. Accounts use a simple custom login without password hashing, so use made-up details when you try it.

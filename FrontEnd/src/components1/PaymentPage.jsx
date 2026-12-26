@@ -4,9 +4,7 @@ import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import PaymentForm from "./PaymentForm";
 
-const stripePromise = loadStripe(
-  "pk_test_51R9TwU4Yh1YdusmiV4Qpx2o5PQ5NWUOuiNttcGItyNDDvltkyIIJapOCtwCCw627CxhNnIFp7nnAUmnUBhjdga8Z00Pmqw3W62"
-); // Replace with your Stripe publishable key
+const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 
 const PaymentPage = () => {
   const location = useLocation();
